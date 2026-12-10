@@ -9015,7 +9015,5 @@ _G.GODxRJ_AutoFeedbackRecovered = AutoFeedback
 AutoFeedback.Install()
 -- ============================================================
 -- END AUTO FEEDBACK SYSTEM
--- ============================================================
-end)
-
+-- ===========================================================
 return originalExport
