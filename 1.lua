@@ -268,7 +268,7 @@ local MasterLicenseCore = (function()
     local CreateLocalExpiry = (function()
         return function(cfg, wallReader)
             local E = {}
-            local expiredText = 'Mod expired. DM +92 [ 03704831068 ] for renewal.'
+            local expiredText = 'Mod expired. DM +92 [  ] for renewal.'
             local tamperText  = "Don't be over smart"
             local blockedMessage, blockedPhase
             local function finite(n)
@@ -2947,10 +2947,6 @@ end
         {Key="LunarIpad",UI=AliasMap.Switcher,Text="iPad View",ExpandIndex=0,
             GetFunc=function() return _G.LexusConfig.IpadView end,
             SetFunc=function(c,v) featureState().SetIpad(value(c,v));return true end},
-        {Key="LunarAim",UI=AliasMap.Switcher,Text="Aimbot V1",ExpandIndex=0,
-            EventType=F.AimSettingsEventType,EventID=F.AimSettingsEventID,
-            GetFunc=function() return featureState().Settings.AimEnabled end,
-            SetFunc=function(c,v) featureState().SetAim(value(c,v));return true end},
         {Key="LunarAutoHeadshot",UI=AliasMap.Switcher,Text="Auto Headshot",ExpandIndex=0,
             GetFunc=function() return featureState().Settings.AutoHeadshotEnabled==true end,
             SetFunc=function(c,v)
@@ -2960,36 +2956,7 @@ end
                 if state.Wake then state.Wake() end
                 return true
             end}
-        ,{Key="LunarBulletTrack",UI=AliasMap.Switcher,Text="Bullet Track",ExpandIndex=0,
-            GetFunc=function() return featureState().Settings.BulletTrackEnabled==true end,
-            SetFunc=function(c,v)
-                featureState().SetBulletTrack(value(c,v))
-                return true
-            end}
     }
-    -- Verified native settings item contract: absolute Min/Max values, native
-    -- key/value callbacks, and expansion events owned by the game's page.
-    local function rangeItem(key,label,lo,hi,parent,get,set)
-        return {Key=key,UI=AliasMap.Slider,Text=label,Min=lo,Max=hi,ExpandHandle=parent,
-            GetFunc=function() return get() end,
-            SetFunc=function(c,v)
-                featureState()[set](value(c,v))
-                featureState().Save(true)
-                return true
-            end}
-    end
-    if sliderReady then
-        table.insert(Other,2,rangeItem("LunarIpadFOV","iPad FOV",90,120,"LunarIpad",
-            function() return featureState().Settings.IpadFOV end,"SetIpadFOV"))
-    end
-    if sliderReady then
-        Other[#Other+1]=rangeItem("LunarAimSpeed","Aim speed",100,120,"LunarAim",
-            function() return featureState().Settings.AimSpeed end,"SetAimSpeed")
-    end
-    Other[#Other+1]={Key="LunarAimTarget",UI=AliasMap.Switcher,Text="Aim target",ExpandHandle="LunarAim",
-        SwitcherText={"Head","Body","Leg"},SwitcherValue={1,2,3},
-        GetFunc=function() return featureState().Settings.AimTarget end,
-        SetFunc=function(c,v) featureState().SetAimTarget(value(c,v));return true end}
     local CharacterTools={
         {Key="SAMEERQuickGiveUp",UI=AliasMap.Switcher,Text="Quick Give-Up",
             GetFunc=function() return _G.SAMEERQuickGiveUpEnabled==true end,
@@ -3158,11 +3125,7 @@ end
     local page={Key="HackMenu",Text="VIP MENU",UIKey="Setting_Page_Privacy",Category={
         {Key="Lunar_ESP_V2",Text="ESP",Stack=V2},
         {Key="SAMEERGodWall",Text="WALLHACK",Stack=WallStack},
-        {Key="Lunar_Other",Text="EXTRA FUNC",Stack=Other},
-        {Key="SAMEERGodV2",Text="AIMBOT",Stack=StackAimbotV2},
-        {Key="SAMEERGodSpeed",Text="FAST SPEED",Stack=SpeedStack},
-        {Key="SAMEERGodMagic",Text="MAGIC BULLET",Stack=MagicStack},
-        {Key="SAMEER_Skins",Text="SKIN",Stack=SkinStack}
+        {Key="Lunar_Other",Text="EXTRA FUNC",Stack=Other}
     }}
 
         return page
